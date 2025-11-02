@@ -1,0 +1,17 @@
+-- AutoJump.lua
+-- Script nhảy tự động hợp pháp cho Roblox Studio
+-- Dùng cho mục đích học hoặc gameplay, không dùng cho exploit
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local jumpInterval = 0.1 -- thời gian giữa các lần nhảy (giây)
+local autoJump = true    -- bật/tắt tự động nhảy
+
+while autoJump do
+	task.wait(jumpInterval)
+	if humanoid and humanoid:GetState() == Enum.HumanoidStateType.Running then
+		humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+	end
+end
